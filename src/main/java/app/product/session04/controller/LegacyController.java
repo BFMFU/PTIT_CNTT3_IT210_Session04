@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/bai1/orders")
+@RequestMapping("/bai2/menu")
 public class LegacyController {
 
 	private final OrderService orderService;
@@ -32,5 +32,12 @@ public class LegacyController {
 	@ResponseBody
 	public String createOrder() {
 		return "Tao don hang moi thanh cong!";
+	}
+	@GetMapping("/bai2/menu")
+	@ResponseBody
+	public String getMenu(
+			@RequestParam(value = "category", required = false, defaultValue = "chay") String category) {
+
+		return "Menu loai: " + category;
 	}
 }
