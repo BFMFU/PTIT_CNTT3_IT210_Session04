@@ -1,4 +1,13 @@
-Ở Cách A (/bai3/orders/5), số 5 nằm trong path (đường dẫn URL), cụ thể là một phần của tài nguyên → gọi là Path Variable.
-Ở Cách B (/bai3/orders?id=5), số 5 nằm trong query string (tham số truy vấn) phía sau dấu ?.
-Theo RESTful convention, khi cần truy cập một tài nguyên cụ thể (một đơn hàng) thì nên đặt ID trong path.
-Vì vậy, Cách A là phù hợp hơn vì rõ nghĩa, chuẩn REST và dễ đọc.
+Phân tích tính Idempotent của các API
+
+Trong HTTP, Idempotent là tính chất mà khi một request được gửi nhiều lần thì kết quả cuối cùng trên hệ thống vẫn không thay đổi so với khi chỉ gửi một lần.
+
+Route DELETE – An toàn (Idempotent)
+
+Đối với API hủy đơn hàng (DELETE /orders/{id}):
+
+Lần gọi đầu tiên: Đơn hàng với ID tương ứng bị xóa khỏi hệ thống
+Các lần gọi tiếp theo: Đơn hàng đã không còn tồn tại → hệ thống không thay đổi gì thêm
+
+Trạng thái cuối cùng vẫn là: đơn hàng không tồn tại
+Không phát sinh lỗi dữ liệu
