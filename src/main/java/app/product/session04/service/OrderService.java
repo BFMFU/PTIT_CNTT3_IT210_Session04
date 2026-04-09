@@ -1,6 +1,5 @@
 package app.product.session04.service;
 
-
 import app.product.session04.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,11 +14,15 @@ public class OrderService {
 		this.orderRepository = orderRepository;
 	}
 
-	public String getAllOrders() {
-		return orderRepository.getAllOrders();
+	public String getOrderById(Long id) {
+		return orderRepository.findById(id);
 	}
 
-	public String getOrderById(Long id) {
-		return orderRepository.getOrderById(id);
+	public String createOrder() {
+		return orderRepository.save();
+	}
+
+	public String cancelOrder(Long id) {
+		return orderRepository.deleteById(id);
 	}
 }
